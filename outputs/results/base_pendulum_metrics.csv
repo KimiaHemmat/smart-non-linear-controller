@@ -1,0 +1,2 @@
+run_name,rmse,iae,control_effort,max_abs_error,max_abs_control,settling_time,overshoot,saturation_rate,failed
+base_pendulum,0.04627177248952979,0.1110883807543803,13.11932834273465,0.30000000000000027,5.0,0.48,0.30000000000000027,0.029950083194675542,False
