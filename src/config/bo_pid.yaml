@@ -1,0 +1,36 @@
+base_config: src/config/base_pendulum.yaml
+
+study:
+  name: bo_pid_pendulum
+  seed: 7
+  trials: 40
+  direction: minimize
+
+search_space:
+  kp: [5.0, 80.0]
+  ki: [0.0, 5.0]
+  kd: [0.0, 20.0]
+  integral_limit: [0.2, 5.0]
+
+objective:
+  control_effort_weight: 0.02
+  settling_time_weight: 0.05
+  failure_penalty: 100.0
+
+training_initial_conditions:
+  - initial_theta: 3.44159
+    initial_omega: 0.0
+  - initial_theta: 2.84159
+    initial_omega: 0.0
+  - initial_theta: 3.14159
+    initial_omega: 0.5
+
+held_out_initial_conditions:
+  - initial_theta: 3.64159
+    initial_omega: -0.2
+  - initial_theta: 2.64159
+    initial_omega: 0.2
+
+outputs:
+  trials_csv: outputs/results/bo_pid_trials.csv
+  best_config: outputs/results/bo_pid_best_controller.yaml
