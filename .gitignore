@@ -9,7 +9,7 @@
 *.iml
 *.swp
 *.swo
-
+.local
 
 # OS
 .DS_Store
